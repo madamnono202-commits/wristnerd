@@ -5,12 +5,12 @@ import Link from "next/link";
 import { User, Package, Heart, Settings, LogIn, Mail, Lock, Eye, EyeOff, Bell, Shield } from "lucide-react";
 import { products } from "@/data/products";
 
-type Tab = "signin" | "profile" | "orders" | "wishlist" | "preferences";
+type Tab = "signin" | "profile" | "saved" | "wishlist" | "preferences";
 
-const mockOrders = [
-  { id: "ORD-2026-001", product: "Apex Ultra Pro", date: "2026-03-10", status: "Delivered", total: "$499.00" },
-  { id: "ORD-2026-002", product: "Pulse Fit X", date: "2026-02-28", status: "Shipped", total: "$279.00" },
-  { id: "ORD-2026-003", product: "Zen Wellness Band", date: "2026-02-15", status: "Processing", total: "$199.00" },
+const recentlyViewed = [
+  { id: "apex-ultra", name: "Apex Ultra Pro", date: "2026-03-10", clicks: 3 },
+  { id: "pulse-fit-x", name: "Pulse Fit X", date: "2026-02-28", clicks: 5 },
+  { id: "zen-wellness", name: "Zen Wellness Band", date: "2026-02-15", clicks: 2 },
 ];
 
 export default function AccountPage() {
@@ -23,7 +23,7 @@ export default function AccountPage() {
 
   const tabs = [
     { id: "profile" as Tab, label: "Profile", icon: User },
-    { id: "orders" as Tab, label: "Orders", icon: Package },
+    { id: "saved" as Tab, label: "Saved Deals", icon: Package },
     { id: "wishlist" as Tab, label: "Wishlist", icon: Heart },
     { id: "preferences" as Tab, label: "Preferences", icon: Settings },
   ];
@@ -41,7 +41,7 @@ export default function AccountPage() {
                 {isSignUp ? "Create Account" : "Welcome Back"}
               </h1>
               <p className="mt-1 text-sm text-secondary">
-                {isSignUp ? "Join ChronoTech for personalized recommendations." : "Sign in to access your account."}
+                {isSignUp ? "Join WristNerd for personalized watch recommendations." : "Sign in to access your account."}
               </p>
             </div>
 
@@ -118,7 +118,7 @@ export default function AccountPage() {
       <div className="bg-primary-dark text-white py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h1 className="font-heading text-4xl font-bold">My Account</h1>
-          <p className="mt-2 text-white/60">Manage your profile, orders, and preferences.</p>
+          <p className="mt-2 text-white/60">Manage your profile, saved deals, and preferences.</p>
         </div>
       </div>
 
@@ -190,24 +190,19 @@ export default function AccountPage() {
               </div>
             )}
 
-            {activeTab === "orders" && (
+            {activeTab === "saved" && (
               <div>
-                <h2 className="font-heading text-xl font-bold text-primary-dark mb-6">Order History</h2>
+                <h2 className="font-heading text-xl font-bold text-primary-dark mb-6">Recently Viewed Deals</h2>
                 <div className="space-y-4">
-                  {mockOrders.map((order) => (
-                    <div key={order.id} className="rounded-xl border border-card-border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  {recentlyViewed.map((item) => (
+                    <div key={item.id} className="rounded-xl border border-card-border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
-                        <p className="font-ui text-sm text-primary-dark font-medium">{order.id}</p>
-                        <p className="text-sm text-secondary">{order.product}</p>
-                        <p className="text-xs text-secondary-light">{order.date}</p>
+                        <p className="font-heading text-sm text-primary-dark font-semibold">{item.name}</p>
+                        <p className="text-xs text-secondary-light">Last viewed: {item.date}</p>
                       </div>
                       <div className="flex items-center gap-4">
-                        <span className={`rounded-full px-3 py-1 text-xs font-medium ${
-                          order.status === "Delivered" ? "bg-green-100 text-green-700" :
-                          order.status === "Shipped" ? "bg-blue-100 text-blue-700" :
-                          "bg-amber-100 text-amber-700"
-                        }`}>{order.status}</span>
-                        <span className="font-heading font-bold text-primary-dark">{order.total}</span>
+                        <span className="text-xs text-secondary">{item.clicks} clicks</span>
+                        <Link href={`/shop/${item.id}`} className="rounded-lg bg-accent-blue px-4 py-2 text-xs font-medium text-white hover:bg-accent-blue-hover transition-colors">View Review</Link>
                       </div>
                     </div>
                   ))}
@@ -232,7 +227,7 @@ export default function AccountPage() {
                         </div>
                       </div>
                       <div className="flex gap-2">
-                        <Link href={`/shop/${product.id}`} className="rounded-lg bg-accent-blue px-4 py-2 text-xs font-medium text-white hover:bg-accent-blue-hover transition-colors">View</Link>
+                        <a href={product.affiliateUrl} target="_blank" rel="noopener noreferrer nofollow" className="rounded-lg bg-accent-blue px-4 py-2 text-xs font-medium text-white hover:bg-accent-blue-hover transition-colors">View Deal</a>
                         <button className="rounded-lg border border-card-border px-4 py-2 text-xs font-medium text-secondary hover:border-warning hover:text-warning transition-colors">Remove</button>
                       </div>
                     </div>
@@ -251,9 +246,9 @@ export default function AccountPage() {
                     </h3>
                     <div className="space-y-3">
                       {[
-                        { label: "New product launches", defaultChecked: true },
+                        { label: "New watch reviews", defaultChecked: true },
                         { label: "Price drop alerts", defaultChecked: true },
-                        { label: "Order status updates", defaultChecked: true },
+                        { label: "Deal notifications", defaultChecked: true },
                         { label: "AI personalized recommendations", defaultChecked: false },
                         { label: "Newsletter and blog updates", defaultChecked: false },
                       ].map((pref) => (

@@ -4,7 +4,7 @@ export const runtime = "edge";
 
 import { use, useState } from "react";
 import Link from "next/link";
-import { Star, Heart, ShoppingCart, ArrowLeft, Check, Sparkles, RotateCw, Smartphone } from "lucide-react";
+import { Star, Heart, ExternalLink, ArrowLeft, Check, Sparkles, RotateCw, Smartphone } from "lucide-react";
 import { products } from "@/data/products";
 import { reviews } from "@/data/reviews";
 import ProductCard from "@/components/ProductCard";
@@ -135,7 +135,7 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             <div className="mt-6">
               <div className="flex items-center gap-1.5 mb-2">
                 <Sparkles className="h-4 w-4 text-accent-blue" />
-                <span className="text-xs font-ui text-accent-blue">AI-Generated Description</span>
+                <span className="text-xs font-ui text-accent-blue">AI-Powered Review Summary</span>
               </div>
               <p className="text-secondary leading-relaxed">{product.description}</p>
             </div>
@@ -151,16 +151,26 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
               </div>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 rounded-lg bg-accent-blue px-6 py-3.5 font-heading text-sm font-semibold text-white hover:bg-accent-blue-hover transition-colors shadow-[0_4px_12px_var(--btn-shadow)]">
-                <ShoppingCart className="h-5 w-5" /> Add to Cart
-              </button>
+              <a
+                href={product.affiliateUrl}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-2 rounded-lg bg-accent-blue px-6 py-3.5 font-heading text-sm font-semibold text-white hover:bg-accent-blue-hover transition-colors shadow-[0_4px_12px_var(--btn-shadow)]"
+              >
+                <ExternalLink className="h-5 w-5" /> View Deal at Retailer
+              </a>
               <button className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-card-border px-6 py-3.5 font-heading text-sm font-semibold text-primary-dark hover:border-accent-blue hover:text-accent-blue transition-colors">
-                <Heart className="h-5 w-5" /> Wishlist
+                <Heart className="h-5 w-5" /> Save
               </button>
             </div>
-            <div className="mt-4 flex items-center gap-2">
+            <div className="mt-4 rounded-lg bg-amber-50 border border-amber-200 px-4 py-2.5">
+              <p className="text-xs text-amber-700">
+                <strong>Affiliate Disclosure:</strong> WristNerd may earn a commission when you purchase through our links, at no extra cost to you. This helps us keep providing free reviews and comparisons.
+              </p>
+            </div>
+            <div className="mt-3 flex items-center gap-2">
               <span className={`h-2 w-2 rounded-full ${product.inStock ? "bg-accent-green" : "bg-warning"}`} />
-              <span className="text-sm text-secondary">{product.inStock ? "In Stock - Ready to Ship" : "Out of Stock"}</span>
+              <span className="text-sm text-secondary">{product.inStock ? "Available at Retailer" : "Currently Unavailable"}</span>
             </div>
           </div>
         </div>

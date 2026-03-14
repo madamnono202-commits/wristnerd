@@ -5,16 +5,16 @@ import { ChevronDown, ChevronUp, Send, Phone, Mail, MapPin, Clock } from "lucide
 
 const faqs = [
   {
-    question: "What is the warranty period for ChronoTech watches?",
-    answer: "All ChronoTech watches come with a standard 2-year manufacturer warranty covering defects in materials and workmanship. Extended warranty plans of up to 5 years are available for purchase.",
+    question: "What is WristNerd?",
+    answer: "WristNerd is an independent smartwatch review and comparison site. We use AI-powered analysis to help you find the perfect watch and the best deal from trusted retailers.",
   },
   {
-    question: "How do I set up my new smartwatch?",
-    answer: "Download the ChronoTech app from the App Store or Google Play, turn on your watch, and follow the on-screen pairing instructions. The app will guide you through the complete setup process including health tracking configuration.",
+    question: "How does WristNerd make money?",
+    answer: "We earn affiliate commissions when you purchase through our links, at no extra cost to you. This allows us to provide free, unbiased reviews and comparisons for all smartwatches.",
   },
   {
-    question: "Can I return or exchange my watch?",
-    answer: "Yes! We offer a 30-day hassle-free return policy. If you're not completely satisfied, you can return your watch in its original packaging for a full refund or exchange. Watches must be in unused condition with all accessories.",
+    question: "Are your reviews unbiased?",
+    answer: "Absolutely. Our editorial team follows strict guidelines to ensure honest, data-driven reviews. Our AI analyzes thousands of user reviews and expert opinions. Affiliate partnerships never influence our ratings or recommendations.",
   },
   {
     question: "Is my watch water resistant?",
@@ -25,16 +25,16 @@ const faqs = [
     answer: "Our AI analyzes your browsing history, preferences, health goals, and activity patterns to suggest the most suitable watches. The more you interact with our platform, the more personalized your recommendations become.",
   },
   {
-    question: "What payment methods do you accept?",
-    answer: "We accept all major credit cards (Visa, Mastercard, American Express), PayPal, Apple Pay, Google Pay, and offer financing options through our partner for purchases over $200.",
+    question: "How do I purchase a watch through WristNerd?",
+    answer: "Click the 'View Deal' button on any product page to be redirected to a trusted retailer. You'll complete your purchase directly with them, and all returns and warranty claims are handled by the retailer.",
   },
   {
-    question: "How long does shipping take?",
-    answer: "Standard shipping takes 5-7 business days. Express shipping (2-3 business days) is available for an additional fee. Free standard shipping is offered on all orders over $100.",
+    question: "How do you choose which watches to review?",
+    answer: "We review the most popular and innovative smartwatches on the market. Our AI also identifies trending models and emerging brands that our readers are most interested in.",
   },
   {
-    question: "Do you offer international shipping?",
-    answer: "Yes, we ship to over 50 countries worldwide. International shipping times vary by destination, typically 7-14 business days. Customs duties and taxes may apply depending on your country.",
+    question: "Can I suggest a watch for review?",
+    answer: "Yes! Use the contact form below to suggest watches you'd like us to review. We prioritize community requests and are always looking for new models to evaluate.",
   },
 ];
 
@@ -57,7 +57,7 @@ export default function SupportPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
           {[
             { icon: Phone, title: "Call Us", info: "+1 (800) 555-0199", sub: "Mon-Fri, 9am-6pm EST" },
-            { icon: Mail, title: "Email", info: "support@chronotech.com", sub: "Response within 24 hours" },
+            { icon: Mail, title: "Email", info: "hello@wristnerd.com", sub: "Response within 24 hours" },
             { icon: MapPin, title: "Visit Us", info: "123 Tech Avenue", sub: "San Francisco, CA 94102" },
             { icon: Clock, title: "Business Hours", info: "Mon-Fri: 9am-6pm", sub: "Sat: 10am-4pm EST" },
           ].map((item) => (
@@ -141,10 +141,10 @@ export default function SupportPage() {
                   className="w-full rounded-lg border border-card-border px-4 py-2.5 text-sm focus:outline-none focus:border-accent-blue"
                 >
                   <option value="">Select a subject</option>
-                  <option value="order">Order Inquiry</option>
-                  <option value="return">Return / Exchange</option>
-                  <option value="warranty">Warranty Claim</option>
-                  <option value="technical">Technical Support</option>
+                  <option value="review">Review Request</option>
+                  <option value="feedback">Feedback</option>
+                  <option value="affiliate">Affiliate Partnership</option>
+                  <option value="technical">Technical Issue</option>
                   <option value="other">Other</option>
                 </select>
               </div>
@@ -172,44 +172,44 @@ export default function SupportPage() {
         {/* Warranty & Returns */}
         <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
           <div className="rounded-2xl bg-gray-50 p-8">
-            <h3 className="font-heading text-xl font-bold text-primary-dark mb-4">Warranty Information</h3>
+            <h3 className="font-heading text-xl font-bold text-primary-dark mb-4">Our Review Process</h3>
             <ul className="space-y-3 text-sm text-secondary">
               <li className="flex items-start gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-blue mt-1.5 shrink-0" />
-                2-year standard warranty on all watches
+                AI-powered analysis of thousands of user reviews
               </li>
               <li className="flex items-start gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-blue mt-1.5 shrink-0" />
-                Covers manufacturing defects and hardware malfunctions
+                Expert hands-on testing and evaluation
               </li>
               <li className="flex items-start gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-blue mt-1.5 shrink-0" />
-                Extended warranty available up to 5 years
+                Side-by-side spec comparisons
               </li>
               <li className="flex items-start gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-blue mt-1.5 shrink-0" />
-                Free repairs or replacements during warranty period
+                Daily price tracking across top retailers
               </li>
             </ul>
           </div>
           <div className="rounded-2xl bg-gray-50 p-8">
-            <h3 className="font-heading text-xl font-bold text-primary-dark mb-4">Return Policy</h3>
+            <h3 className="font-heading text-xl font-bold text-primary-dark mb-4">Affiliate Disclosure</h3>
             <ul className="space-y-3 text-sm text-secondary">
               <li className="flex items-start gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-green mt-1.5 shrink-0" />
-                30-day hassle-free returns
+                We earn commissions from qualifying purchases
               </li>
               <li className="flex items-start gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-green mt-1.5 shrink-0" />
-                Full refund on unused items in original packaging
+                You never pay more through our links
               </li>
               <li className="flex items-start gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-green mt-1.5 shrink-0" />
-                Free return shipping label provided
+                All purchases and returns are handled by the retailer
               </li>
               <li className="flex items-start gap-2">
                 <span className="h-1.5 w-1.5 rounded-full bg-accent-green mt-1.5 shrink-0" />
-                Exchange for different model or color available
+                Our reviews and ratings are never influenced by affiliate partnerships
               </li>
             </ul>
           </div>

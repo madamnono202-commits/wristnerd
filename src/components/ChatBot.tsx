@@ -11,15 +11,15 @@ interface Message {
 const defaultMessages: Message[] = [
   {
     role: "bot",
-    content: "Hi! I'm ChronoBot, your AI shopping assistant. How can I help you find the perfect smartwatch today?",
+    content: "Hi! I'm NerdBot, your AI watch advisor. I can help you find the perfect smartwatch, compare models, or discover the best deals. What are you looking for?",
   },
 ];
 
 const quickReplies = [
   "Best watch for fitness?",
   "Compare luxury watches",
-  "Shipping & returns",
-  "What's on sale?",
+  "Best deals right now?",
+  "Help me choose a watch",
 ];
 
 export default function ChatBot() {
@@ -37,7 +37,7 @@ export default function ChatBot() {
       const botMsg: Message = {
         role: "bot",
         content:
-          "Thanks for your question! Our AI-powered recommendation engine is analyzing your preferences. In a full implementation, I would connect to our AI backend to provide personalized watch recommendations based on your needs and browsing history.",
+          "Great question! Our AI recommendation engine is analyzing the latest reviews and deals. In a full implementation, I would connect to our AI backend to provide personalized watch recommendations and the best affiliate deals based on your needs and preferences.",
       };
       setMessages((prev) => [...prev, botMsg]);
     }, 1000);
@@ -63,7 +63,7 @@ export default function ChatBot() {
           <div className="flex items-center justify-between bg-primary-dark px-4 py-3">
             <div className="flex items-center gap-2">
               <Bot className="h-5 w-5 text-accent-blue" />
-              <span className="font-heading text-sm font-semibold text-white">ChronoBot</span>
+              <span className="font-heading text-sm font-semibold text-white">NerdBot</span>
               <span className="h-2 w-2 rounded-full bg-accent-green" />
             </div>
             <button onClick={() => setIsOpen(false)} className="text-secondary-light hover:text-white">

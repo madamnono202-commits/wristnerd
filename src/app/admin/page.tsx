@@ -33,7 +33,7 @@ export default function AdminPage() {
     { id: "dashboard" as Tab, label: "Dashboard", icon: LayoutDashboard },
     { id: "products" as Tab, label: "Products", icon: Package },
     { id: "content" as Tab, label: "Content", icon: FileText },
-    { id: "orders" as Tab, label: "Orders", icon: ShoppingCart },
+    { id: "orders" as Tab, label: "Clicks", icon: ShoppingCart },
     { id: "users" as Tab, label: "Users", icon: Users },
     { id: "ai" as Tab, label: "AI Tools", icon: Sparkles },
   ];
@@ -43,7 +43,7 @@ export default function AdminPage() {
       <div className="bg-primary-dark text-white py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h1 className="font-heading text-2xl font-bold">Admin Dashboard</h1>
-          <p className="text-sm text-white/60">Manage your store, content, and AI tools.</p>
+          <p className="text-sm text-white/60">Manage your affiliate site, content, and AI tools.</p>
         </div>
       </div>
 
@@ -75,10 +75,10 @@ export default function AdminPage() {
                 {/* Stats */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                   {[
-                    { label: "Total Orders", value: mockStats.totalOrders.toLocaleString(), icon: ShoppingCart, color: "text-accent-blue", bg: "bg-blue-50" },
-                    { label: "Revenue", value: `$${(mockStats.revenue / 1000).toFixed(1)}K`, icon: DollarSign, color: "text-accent-green", bg: "bg-green-50" },
-                    { label: "Active Users", value: mockStats.activeUsers.toLocaleString(), icon: Users, color: "text-purple-500", bg: "bg-purple-50" },
-                    { label: "Conversion", value: `${mockStats.conversionRate}%`, icon: TrendingUp, color: "text-amber-500", bg: "bg-amber-50" },
+                    { label: "Affiliate Clicks", value: mockStats.totalOrders.toLocaleString(), icon: ShoppingCart, color: "text-accent-blue", bg: "bg-blue-50" },
+                    { label: "Est. Commissions", value: `$${(mockStats.revenue / 1000).toFixed(1)}K`, icon: DollarSign, color: "text-accent-green", bg: "bg-green-50" },
+                    { label: "Active Readers", value: mockStats.activeUsers.toLocaleString(), icon: Users, color: "text-purple-500", bg: "bg-purple-50" },
+                    { label: "Click-Through Rate", value: `${mockStats.conversionRate}%`, icon: TrendingUp, color: "text-amber-500", bg: "bg-amber-50" },
                   ].map((stat) => (
                     <div key={stat.label} className="rounded-xl bg-white p-4 border border-card-border">
                       <div className="flex items-center justify-between mb-2">
@@ -95,7 +95,7 @@ export default function AdminPage() {
                 {/* Recent Orders */}
                 <div className="rounded-xl bg-white border border-card-border overflow-hidden">
                   <div className="p-4 border-b border-card-border flex items-center justify-between">
-                    <h3 className="font-heading text-base font-semibold text-primary-dark">Recent Orders</h3>
+                    <h3 className="font-heading text-base font-semibold text-primary-dark">Recent Affiliate Clicks</h3>
                     <button className="text-sm text-accent-blue hover:text-accent-blue-hover">View All</button>
                   </div>
                   <div className="overflow-x-auto">
@@ -144,7 +144,7 @@ export default function AdminPage() {
                       {products.slice(0, 5).map((p, i) => (
                         <div key={p.id} className="flex items-center justify-between text-sm">
                           <span className="text-secondary">{i + 1}. {p.name}</span>
-                          <span className="font-ui text-xs text-secondary-light">{p.reviewCount} sold</span>
+                          <span className="font-ui text-xs text-secondary-light">{p.reviewCount} clicks</span>
                         </div>
                       ))}
                     </div>
@@ -252,7 +252,7 @@ export default function AdminPage() {
             {/* Orders */}
             {activeTab === "orders" && (
               <div>
-                <h2 className="font-heading text-xl font-bold text-primary-dark mb-6">Order Management</h2>
+                <h2 className="font-heading text-xl font-bold text-primary-dark mb-6">Click Tracking</h2>
                 <div className="rounded-xl bg-white border border-card-border overflow-hidden">
                   <table className="w-full">
                     <thead>

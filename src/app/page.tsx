@@ -10,27 +10,27 @@ import { testimonials } from "@/data/testimonials";
 
 const heroSlides = [
   {
-    title: "The Future on Your Wrist",
-    subtitle: "AI-Powered Smartwatches",
-    description: "Discover watches that learn your health patterns, predict your needs, and keep you connected.",
-    cta: "Shop Now",
+    title: "Find Your Perfect Watch",
+    subtitle: "AI-Powered Reviews",
+    description: "Expert reviews, AI-driven comparisons, and the best deals on smartwatches — all in one place.",
+    cta: "Explore Reviews",
     ctaLink: "/shop",
     gradient: "from-[#0D0D0D] via-[#16213e] to-[#0f3460]",
   },
   {
-    title: "Virtual Try-On",
-    subtitle: "See It Before You Buy",
-    description: "Use our AR technology to see how any watch looks on your wrist before making a decision.",
-    cta: "Explore AR",
-    ctaLink: "/shop",
+    title: "Compare Side by Side",
+    subtitle: "Smart Comparison Tool",
+    description: "Use our AI-powered comparison tool to find the watch that matches your lifestyle and budget.",
+    cta: "Compare Watches",
+    ctaLink: "/compare",
     gradient: "from-[#0D0D0D] via-[#1a1a2e] to-[#0D0D0D]",
   },
   {
-    title: "Compare & Choose",
-    subtitle: "AI-Powered Comparison",
-    description: "Let our AI analyze features, specs, and reviews to find your perfect match.",
-    cta: "Compare Watches",
-    ctaLink: "/compare",
+    title: "Best Deals Curated",
+    subtitle: "Save on Top Watches",
+    description: "We find the best prices across retailers so you don't have to. Updated daily with fresh deals.",
+    cta: "See Today's Deals",
+    ctaLink: "/shop",
     gradient: "from-[#0D0D0D] via-[#112240] to-[#1E90FF]",
   },
 ];
@@ -70,10 +70,10 @@ export default function Home() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/shop"
+                href="/compare"
                 className="inline-flex items-center gap-2 rounded-lg border-2 border-white/30 px-6 py-3 font-heading text-sm font-semibold text-white hover:bg-white/10 transition-colors"
               >
-                Explore Collection
+                Compare Watches
               </Link>
             </div>
           </div>
@@ -116,8 +116,8 @@ export default function Home() {
                 <Sparkles className="h-5 w-5 text-accent-blue" />
                 <span className="text-sm font-ui text-accent-blue">AI-Powered</span>
               </div>
-              <h2 className="mt-1 font-heading text-3xl font-bold text-primary-dark">Recommended for You</h2>
-              <p className="mt-1 text-secondary">Personalized picks based on trending preferences and AI analysis.</p>
+              <h2 className="mt-1 font-heading text-3xl font-bold text-primary-dark">Top Picks for You</h2>
+              <p className="mt-1 text-secondary">AI-curated recommendations based on trending reviews and expert analysis.</p>
             </div>
             <Link
               href="/shop"
@@ -141,22 +141,22 @@ export default function Home() {
             {[
               {
                 icon: Sparkles,
-                title: "AI-Powered Insights",
-                description: "Our AI analyzes your health data, activity patterns, and preferences to provide personalized recommendations.",
+                title: "AI-Powered Reviews",
+                description: "Our AI analyzes thousands of user reviews, expert opinions, and specs to give you unbiased, data-driven recommendations.",
                 color: "text-accent-blue",
                 bg: "bg-blue-50",
               },
               {
                 icon: Zap,
-                title: "Next-Gen Technology",
-                description: "From flexible OLED displays to solar charging, our watches feature cutting-edge innovations.",
+                title: "Best Deals Finder",
+                description: "We scan top retailers to find the best prices and exclusive deals on every smartwatch we review.",
                 color: "text-accent-green",
                 bg: "bg-green-50",
               },
               {
                 icon: Shield,
-                title: "Premium Quality",
-                description: "Aerospace-grade titanium, sapphire crystal, and military-grade durability. Built to last.",
+                title: "Trusted Comparisons",
+                description: "Side-by-side specs, real-world performance data, and honest assessments to help you choose wisely.",
                 color: "text-amber-500",
                 bg: "bg-amber-50",
               },
@@ -181,13 +181,13 @@ export default function Home() {
               <span className="inline-flex items-center gap-1.5 rounded-full bg-warning/20 px-3 py-1 text-xs font-ui text-warning">
                 <Zap className="h-3 w-3" /> Flash Sale
               </span>
-              <h2 className="mt-3 font-heading text-3xl md:text-4xl font-bold">Up to 20% Off Selected Watches</h2>
-              <p className="mt-2 text-white/60 max-w-md">Limited time offer on premium smartwatches. Don&apos;t miss out on these incredible deals.</p>
+              <h2 className="mt-3 font-heading text-3xl md:text-4xl font-bold">Up to 20% Off — Best Deals Right Now</h2>
+              <p className="mt-2 text-white/60 max-w-md">These smartwatches are on sale at top retailers. Grab the deals before they expire.</p>
               <Link
                 href="/shop"
                 className="mt-6 inline-flex items-center gap-2 rounded-lg bg-accent-blue px-6 py-3 font-heading text-sm font-semibold hover:bg-accent-blue-hover transition-colors shadow-[0_4px_12px_var(--btn-shadow)]"
               >
-                Shop Sale <ArrowRight className="h-4 w-4" />
+                See All Deals <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <div className="grid grid-cols-2 gap-4">
@@ -195,9 +195,11 @@ export default function Home() {
                 .filter((p) => p.originalPrice)
                 .slice(0, 2)
                 .map((product) => (
-                  <Link
+                  <a
                     key={product.id}
-                    href={`/shop/${product.id}`}
+                    href={product.affiliateUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
                     className="group rounded-xl bg-white/5 border border-white/10 p-4 hover:bg-white/10 transition-colors"
                   >
                     <p className="text-xs text-secondary-light">{product.brand}</p>
@@ -206,7 +208,8 @@ export default function Home() {
                       <span className="font-heading font-bold text-accent-blue">${product.price}</span>
                       <span className="text-xs text-secondary-light line-through">${product.originalPrice}</span>
                     </div>
-                  </Link>
+                    <p className="mt-2 text-xs text-accent-blue">View Deal &rarr;</p>
+                  </a>
                 ))}
             </div>
           </div>
@@ -257,7 +260,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="font-heading text-3xl font-bold text-primary-dark">What Our Customers Say</h2>
-            <p className="mt-2 text-secondary">Real stories from real people who love their ChronoTech watches.</p>
+            <p className="mt-2 text-secondary">Real stories from watch enthusiasts who found their perfect match through WristNerd.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.slice(0, 3).map((t) => (

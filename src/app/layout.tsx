@@ -5,9 +5,19 @@ import Footer from "@/components/Footer";
 import ChatBot from "@/components/ChatBot";
 
 export const metadata: Metadata = {
-  title: "ChronoTech | Premium Smart Watches",
-  description: "Discover the future of wearable technology. AI-powered smartwatch recommendations, virtual try-on, and premium collections.",
-  keywords: "smartwatch, smart watch, wearable, fitness tracker, luxury watch, AI recommendations",
+  title: "WristNerd | Smart Watch Reviews, Comparisons & Best Deals",
+  description: "Your AI-powered smartwatch guide. Expert reviews, side-by-side comparisons, and curated deals on the best smartwatches. Find your perfect watch with WristNerd.",
+  keywords: "smartwatch reviews, smart watch comparison, best smartwatch deals, wearable technology, fitness tracker reviews, AI watch recommendations",
+  openGraph: {
+    title: "WristNerd | Smart Watch Reviews, Comparisons & Best Deals",
+    description: "Your AI-powered smartwatch guide. Expert reviews, comparisons, and curated deals on the best smartwatches.",
+    siteName: "WristNerd",
+    type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({

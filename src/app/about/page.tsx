@@ -2,16 +2,16 @@ import { Watch, Target, Heart, Users, Briefcase, ArrowRight } from "lucide-react
 import Link from "next/link";
 
 const team = [
-  { name: "Alex Rivera", role: "Founder & CEO", bio: "Former hardware engineer at leading tech firms with a passion for wearable technology." },
-  { name: "Dr. Sarah Chen", role: "Chief AI Officer", bio: "PhD in Machine Learning, specializing in health data analysis and predictive algorithms." },
-  { name: "Marcus Thompson", role: "Head of Design", bio: "Award-winning industrial designer with 15 years of experience in consumer electronics." },
-  { name: "Priya Sharma", role: "VP of Engineering", bio: "Full-stack architect who has built scalable platforms serving millions of users." },
+  { name: "Alex Rivera", role: "Founder & Editor-in-Chief", bio: "Former hardware engineer turned tech journalist with a passion for wearable technology reviews." },
+  { name: "Dr. Sarah Chen", role: "Chief AI Officer", bio: "PhD in Machine Learning, building the AI systems that power our review analysis and recommendations." },
+  { name: "Marcus Thompson", role: "Head of Content", bio: "Award-winning tech writer with 15 years of experience reviewing consumer electronics." },
+  { name: "Priya Sharma", role: "VP of Engineering", bio: "Full-stack architect who built WristNerd's comparison and recommendation platform." },
 ];
 
 const values = [
-  { icon: Target, title: "Innovation First", description: "We push the boundaries of wearable technology, integrating AI, AR, and advanced sensors to create watches that truly improve lives." },
-  { icon: Heart, title: "Health & Wellness", description: "Every feature we build starts with a simple question: how can this help our customers live healthier, more connected lives?" },
-  { icon: Users, title: "Community Driven", description: "Our community of watch enthusiasts and health-conscious individuals shapes every product decision we make." },
+  { icon: Target, title: "Unbiased Reviews", description: "We test and analyze every smartwatch using AI-driven data and expert hands-on reviews to give you honest, unbiased recommendations." },
+  { icon: Heart, title: "Best Deals First", description: "We scan top retailers to find you the best prices. Our affiliate model means you never pay more — and often pay less." },
+  { icon: Users, title: "Community Driven", description: "Our community of watch enthusiasts shapes every review and comparison we publish. Your feedback drives our content." },
 ];
 
 export default function AboutPage() {
@@ -26,10 +26,10 @@ export default function AboutPage() {
               <span className="text-sm font-ui text-accent-blue">Our Story</span>
             </div>
             <h1 className="font-heading text-4xl md:text-5xl font-bold leading-tight">
-              Pioneering the Future of Wearable Technology
+              Your Trusted Smartwatch Guide
             </h1>
             <p className="mt-4 text-lg text-white/60 leading-relaxed">
-              Founded in 2024, ChronoTech was born from a simple belief: smartwatches should be smarter. We combine cutting-edge AI with premium craftsmanship to create watches that don&apos;t just tell time &mdash; they help you live better.
+              Founded in 2024, WristNerd was born from a simple belief: finding the right smartwatch shouldn&apos;t be hard. We use AI-powered analysis and expert reviews to help you discover the perfect watch &mdash; and the best deal.
             </p>
           </div>
         </div>
@@ -40,10 +40,10 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             {[
-              { value: "50K+", label: "Happy Customers" },
-              { value: "8", label: "Watch Models" },
+              { value: "50K+", label: "Monthly Readers" },
+              { value: "100+", label: "Watches Reviewed" },
               { value: "15+", label: "AI Features" },
-              { value: "99.9%", label: "Satisfaction Rate" },
+              { value: "99.9%", label: "Reader Satisfaction" },
             ].map((stat) => (
               <div key={stat.label}>
                 <p className="font-heading text-3xl md:text-4xl font-bold text-accent-blue">{stat.value}</p>
@@ -82,7 +82,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="font-heading text-3xl font-bold text-primary-dark">Meet the Team</h2>
-            <p className="mt-2 text-secondary">The people behind ChronoTech&apos;s innovative smartwatches.</p>
+            <p className="mt-2 text-secondary">The people behind WristNerd&apos;s AI-powered reviews.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {team.map((member) => (

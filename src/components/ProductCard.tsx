@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Heart, Star, ShoppingCart } from "lucide-react";
+import { Heart, Star, ExternalLink } from "lucide-react";
 import type { Product } from "@/data/products";
 
 const gradients = [
@@ -63,19 +63,9 @@ export default function ProductCard({ product }: { product: Product }) {
                 e.stopPropagation();
               }}
               className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-primary-dark hover:bg-accent-blue hover:text-white transition-colors"
-              aria-label="Add to wishlist"
+              aria-label="Save to favorites"
             >
               <Heart className="h-4 w-4" />
-            </button>
-            <button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-              }}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-primary-dark hover:bg-accent-blue hover:text-white transition-colors"
-              aria-label="Add to cart"
-            >
-              <ShoppingCart className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -120,6 +110,17 @@ export default function ProductCard({ product }: { product: Product }) {
               </span>
             ))}
           </div>
+
+          {/* Affiliate CTA */}
+          <a
+            href={product.affiliateUrl}
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            onClick={(e) => e.stopPropagation()}
+            className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-accent-blue px-4 py-2 text-xs font-semibold text-white hover:bg-accent-blue-hover transition-colors shadow-[0_4px_12px_var(--btn-shadow)]"
+          >
+            View Deal <ExternalLink className="h-3 w-3" />
+          </a>
         </div>
       </div>
     </Link>

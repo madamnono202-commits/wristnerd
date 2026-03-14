@@ -2,18 +2,18 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Search, ShoppingCart, User, Menu, X, Watch } from "lucide-react";
+import { Search, Menu, X, Watch } from "lucide-react";
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
   const navLinks = [
-    { href: "/shop", label: "Shop" },
+    { href: "/shop", label: "Reviews" },
     { href: "/compare", label: "Compare" },
     { href: "/blog", label: "Blog" },
+    { href: "/shop", label: "Deals" },
     { href: "/about", label: "About" },
-    { href: "/support", label: "Support" },
   ];
 
   return (
@@ -24,7 +24,7 @@ export default function Header() {
           <Link href="/" className="flex items-center gap-2">
             <Watch className="h-8 w-8 text-accent-blue" />
             <span className="font-heading text-xl font-bold tracking-tight">
-              CHRONO<span className="text-accent-blue">TECH</span>
+              WRIST<span className="text-accent-blue">NERD</span>
             </span>
           </Link>
 
@@ -51,27 +51,6 @@ export default function Header() {
             >
               <Search className="h-5 w-5" />
             </button>
-
-            {/* Account */}
-            <Link
-              href="/account"
-              className="text-secondary-light hover:text-accent-blue transition-colors"
-              aria-label="Account"
-            >
-              <User className="h-5 w-5" />
-            </Link>
-
-            {/* Cart */}
-            <Link
-              href="/cart"
-              className="relative text-secondary-light hover:text-accent-blue transition-colors"
-              aria-label="Cart"
-            >
-              <ShoppingCart className="h-5 w-5" />
-              <span className="absolute -top-2 -right-2 flex h-4 w-4 items-center justify-center rounded-full bg-accent-blue text-xs font-bold text-white">
-                0
-              </span>
-            </Link>
 
             {/* Mobile Menu Toggle */}
             <button

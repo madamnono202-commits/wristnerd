@@ -142,15 +142,15 @@ export default function BlogDetailPage({ params }: { params: Promise<{ slug: str
                 <h3 className="font-heading text-sm font-semibold text-primary-dark mb-3">Featured Watches</h3>
                 <div className="space-y-3">
                   {relatedProducts.map((product) => (
-                    <Link key={product.id} href={`/shop/${product.id}`} className="flex items-center gap-3 group">
+                    <a key={product.id} href={product.affiliateUrl} target="_blank" rel="noopener noreferrer nofollow" className="flex items-center gap-3 group">
                       <div className="w-12 h-12 rounded-lg bg-primary-dark flex items-center justify-center shrink-0">
                         <span className="text-white font-heading font-bold text-sm">{product.name.charAt(0)}</span>
                       </div>
                       <div>
                         <p className="text-sm font-medium text-primary-dark group-hover:text-accent-blue transition-colors">{product.name}</p>
-                        <p className="text-xs text-accent-blue font-bold">${product.price}</p>
+                        <p className="text-xs text-accent-blue font-bold">${product.price} &mdash; View Deal</p>
                       </div>
-                    </Link>
+                    </a>
                   ))}
                 </div>
               </div>

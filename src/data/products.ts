@@ -25,6 +25,7 @@ export interface Product {
   isNew?: boolean;
   isFeatured?: boolean;
   tags: string[];
+  affiliateUrl: string;
 }
 
 export const products: Product[] = [
@@ -56,6 +57,7 @@ export const products: Product[] = [
     isNew: true,
     isFeatured: true,
     tags: ["luxury", "health", "fitness", "premium"],
+    affiliateUrl: "https://www.amazon.com/dp/B0EXAMPLE01?tag=wristnerd-20",
   },
   {
     id: "pulse-fit-x",
@@ -84,6 +86,7 @@ export const products: Product[] = [
     inStock: true,
     isFeatured: true,
     tags: ["fitness", "sports", "running", "gps"],
+    affiliateUrl: "https://www.amazon.com/dp/B0EXAMPLE02?tag=wristnerd-20",
   },
   {
     id: "nova-series-7",
@@ -111,6 +114,7 @@ export const products: Product[] = [
     inStock: true,
     isNew: true,
     tags: ["luxury", "style", "elegant", "ceramic"],
+    affiliateUrl: "https://www.amazon.com/dp/B0EXAMPLE03?tag=wristnerd-20",
   },
   {
     id: "trail-master-gps",
@@ -139,6 +143,7 @@ export const products: Product[] = [
     inStock: true,
     isFeatured: true,
     tags: ["outdoor", "hiking", "rugged", "gps", "solar"],
+    affiliateUrl: "https://www.amazon.com/dp/B0EXAMPLE04?tag=wristnerd-20",
   },
   {
     id: "zen-wellness",
@@ -165,6 +170,7 @@ export const products: Product[] = [
     reviewCount: 934,
     inStock: true,
     tags: ["health", "wellness", "sleep", "stress"],
+    affiliateUrl: "https://www.amazon.com/dp/B0EXAMPLE05?tag=wristnerd-20",
   },
   {
     id: "chrono-classic",
@@ -193,6 +199,7 @@ export const products: Product[] = [
     isNew: true,
     isFeatured: true,
     tags: ["luxury", "classic", "hybrid", "premium", "elegant"],
+    affiliateUrl: "https://www.amazon.com/dp/B0EXAMPLE06?tag=wristnerd-20",
   },
   {
     id: "volt-sport",
@@ -219,6 +226,7 @@ export const products: Product[] = [
     reviewCount: 3210,
     inStock: true,
     tags: ["fitness", "sports", "budget", "gps"],
+    affiliateUrl: "https://www.amazon.com/dp/B0EXAMPLE07?tag=wristnerd-20",
   },
   {
     id: "quantum-x1",
@@ -246,6 +254,7 @@ export const products: Product[] = [
     inStock: true,
     isNew: true,
     tags: ["smart", "ai", "health", "premium", "tech"],
+    affiliateUrl: "https://www.amazon.com/dp/B0EXAMPLE08?tag=wristnerd-20",
   },
 ];
 

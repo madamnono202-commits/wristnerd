@@ -73,8 +73,8 @@ export default function ShopPage() {
       {/* Page Header */}
       <div className="bg-primary-dark text-white py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h1 className="font-heading text-4xl font-bold">Shop Watches</h1>
-          <p className="mt-2 text-white/60">Discover our complete collection of AI-powered smartwatches.</p>
+          <h1 className="font-heading text-4xl font-bold">Watch Reviews & Deals</h1>
+          <p className="mt-2 text-white/60">Expert reviews, AI-powered insights, and the best deals on every smartwatch we cover.</p>
         </div>
       </div>
 

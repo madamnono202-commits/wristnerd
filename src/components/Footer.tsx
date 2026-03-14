@@ -37,11 +37,11 @@ export default function Footer() {
             <Link href="/" className="flex items-center gap-2">
               <Watch className="h-7 w-7 text-accent-blue" />
               <span className="font-heading text-lg font-bold text-white">
-                CHRONO<span className="text-accent-blue">TECH</span>
+                WRIST<span className="text-accent-blue">NERD</span>
               </span>
             </Link>
             <p className="mt-3 text-sm leading-relaxed">
-              Premium smartwatches powered by AI. Discover the future of wearable technology.
+              Your AI-powered smartwatch guide. Expert reviews, comparisons, and the best deals curated for you.
             </p>
             <div className="mt-4 flex gap-3">
               {[Instagram, Twitter, Youtube, Facebook].map((Icon, i) => (
@@ -56,11 +56,11 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Shop */}
+          {/* Explore */}
           <div>
-            <h4 className="font-heading text-sm font-semibold text-white uppercase tracking-wider">Shop</h4>
+            <h4 className="font-heading text-sm font-semibold text-white uppercase tracking-wider">Explore</h4>
             <ul className="mt-4 space-y-2">
-              {["All Watches", "Fitness", "Luxury", "Outdoor", "Smart", "New Arrivals", "Sale"].map((item) => (
+              {["All Reviews", "Fitness Watches", "Luxury Watches", "Outdoor Watches", "Smart Watches", "New Releases", "Best Deals"].map((item) => (
                 <li key={item}>
                   <Link href="/shop" className="text-sm hover:text-accent-blue transition-colors">
                     {item}
@@ -116,17 +116,14 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
-            <p>&copy; 2026 ChronoTech. All rights reserved.</p>
+            <p>&copy; 2026 WristNerd. All rights reserved. As an affiliate, we may earn commissions from qualifying purchases.</p>
             <div className="flex gap-6">
               <a href="#" className="hover:text-accent-blue transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-accent-blue transition-colors">Terms of Service</a>
               <a href="#" className="hover:text-accent-blue transition-colors">Cookie Policy</a>
             </div>
             <div className="flex items-center gap-2 text-xs">
-              <span className="font-ui">Visa</span>
-              <span className="font-ui">Mastercard</span>
-              <span className="font-ui">PayPal</span>
-              <span className="font-ui">Apple Pay</span>
+              <span className="font-ui">Affiliate Disclosure</span>
             </div>
           </div>
         </div>
